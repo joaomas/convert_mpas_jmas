@@ -185,29 +185,25 @@ contains
             if (field%isTimeDependent) then
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_FLOAT, dimids(1:4), varid)
                ! Set up chunking.
-               integer :: chunksizes3D(3)
-               chunksizes3D = (/1, field%dimlens(2), field%dimlens(3)/)
+               chunksizes3D = (/1, field%dimlens(1), field%dimlens(2)/)
                stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes3D)
             else
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_FLOAT, dimids(1:3), varid)
                ! Set up chunking.
-               integer :: chunksizes3D(3)
-               chunksizes3D = (/1, field%dimlens(2), field%dimlens(3)/)
+               chunksizes3D = (/1, field%dimlens(1), field%dimlens(2)/)
                stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes3D)
             end if
          else if (field%ndims == 4) then
             if (field%isTimeDependent) then
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_FLOAT, dimids(1:5), varid)
                ! Set up chunking.
-               integer :: chunksizes4D(4)
-               chunksizes4D = (/1, field%dimlens(2), field%dimlens(3), field%dimlens(4)/)
+               chunksizes4D = (/1, field%dimlens(1), field%dimlens(2), field%dimlens(3)/)
                stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes4D)
 
             else
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_FLOAT, dimids(1:4), varid)
                ! Set up chunking.
-               integer :: chunksizes4D(4)
-               chunksizes4D = (/1, field%dimlens(2), field%dimlens(3), field%dimlens(4)/)
+               chunksizes4D = (/1, field%dimlens(1), field%dimlens(2), field%dimlens(3)/)
                stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes4D)
             end if
          end if
@@ -237,29 +233,25 @@ contains
             if (field%isTimeDependent) then
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_DOUBLE, dimids(1:4), varid)
                ! Set up chunking.
-               integer :: chunksizes3D(3)
-               chunksizes3D = (/1, field%dimlens(2), field%dimlens(3)/)
+               chunksizes3D = (/1, field%dimlens(1), field%dimlens(2)/)
                stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes3D)
             else
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_DOUBLE, dimids(1:3), varid)
                ! Set up chunking.
-               integer :: chunksizes3D(3)
-               chunksizes3D = (/1, field%dimlens(2), field%dimlens(3)/)
+               chunksizes3D = (/1, field%dimlens(1), field%dimlens(2)/)
                stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes3D)
             end if
          else if (field%ndims == 4) then
             if (field%isTimeDependent) then
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_DOUBLE, dimids(1:5), varid)
                ! Set up chunking.
-               integer :: chunksizes4D(4)
-               chunksizes4D = (/1, field%dimlens(2), field%dimlens(3), field%dimlens(4)/)
+               chunksizes4D = (/1, field%dimlens(1), field%dimlens(2), field%dimlens(3)/)
                stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes4D)
 
             else
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_DOUBLE, dimids(1:4), varid)
                ! Set up chunking.
-               integer :: chunksizes4D(4)
-               chunksizes4D = (/1, field%dimlens(2), field%dimlens(3), field%dimlens(4)/)
+               chunksizes4D = (/1, field%dimlens(1), field%dimlens(2), field%dimlens(3)/)
                stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes4D)
 
             end if
@@ -290,14 +282,12 @@ contains
             if (field%isTimeDependent) then
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_INT, dimids(1:4), varid)
                ! Set up chunking.
-               integer :: chunksizes3D(3)
-               chunksizes3D = (/1, field%dimlens(2), field%dimlens(3)/)
+               chunksizes3D = (/1, field%dimlens(1), field%dimlens(2)/)
                stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes3D)
             else
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_INT, dimids(1:3), varid)
                ! Set up chunking.
-               integer :: chunksizes3D(3)
-               chunksizes3D = (/1, field%dimlens(2), field%dimlens(3)/)
+               chunksizes3D = (/1, field%dimlens(1), field%dimlens(2)/)
                stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes3D)
             end if
          end if
