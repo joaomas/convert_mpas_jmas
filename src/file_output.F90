@@ -124,6 +124,7 @@ contains
       integer :: chunksizes2D(2)
       integer :: varid
       integer, dimension(5) :: dimids
+      integer, dimension(5) :: chunksizes
 
       stat = 0
 
@@ -166,45 +167,101 @@ contains
          if (field%ndims == 0) then
             if (field%isTimeDependent) then
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_FLOAT, dimids(1:1), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
             else
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_FLOAT, dimids(1:0), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
             end if
          else if (field%ndims == 1) then
             if (field%isTimeDependent) then
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_FLOAT, dimids(1:2), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
             else
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_FLOAT, dimids(1:1), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
             end if
          else if (field%ndims == 2) then
             if (field%isTimeDependent) then
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_FLOAT, dimids(1:3), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
             else
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_FLOAT, dimids(1:2), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
             end if
          else if (field%ndims == 3) then
             if (field%isTimeDependent) then
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_FLOAT, dimids(1:4), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
                ! Set up chunking.
-               chunksizes3D = (/1, field%dimlens(1), field%dimlens(2)/)
-               stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes3D)
+               
             else
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_FLOAT, dimids(1:3), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
                ! Set up chunking.
-               chunksizes3D = (/1, field%dimlens(1), field%dimlens(2)/)
-               stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes3D)
+               
             end if
          else if (field%ndims == 4) then
             if (field%isTimeDependent) then
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_FLOAT, dimids(1:5), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
                ! Set up chunking.
-               chunksizes4D = (/1, field%dimlens(1), field%dimlens(2), field%dimlens(3)/)
-               stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes4D)
+               
 
             else
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_FLOAT, dimids(1:4), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
                ! Set up chunking.
-               chunksizes4D = (/1, field%dimlens(1), field%dimlens(2), field%dimlens(3)/)
-               stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes4D)
+               
             end if
          end if
 
@@ -214,45 +271,101 @@ contains
          if (field%ndims == 0) then
             if (field%isTimeDependent) then
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_DOUBLE, dimids(1:1), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
             else
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_DOUBLE, dimids(1:0), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
             end if
          else if (field%ndims == 1) then
             if (field%isTimeDependent) then
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_DOUBLE, dimids(1:2), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
             else
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_DOUBLE, dimids(1:1), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
             end if
          else if (field%ndims == 2) then
             if (field%isTimeDependent) then
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_DOUBLE, dimids(1:3), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
             else
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_DOUBLE, dimids(1:2), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
             end if
          else if (field%ndims == 3) then
             if (field%isTimeDependent) then
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_DOUBLE, dimids(1:4), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
                ! Set up chunking.
-               chunksizes3D = (/1, field%dimlens(1), field%dimlens(2)/)
-               stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes3D)
+               
             else
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_DOUBLE, dimids(1:3), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
                ! Set up chunking.
-               chunksizes3D = (/1, field%dimlens(1), field%dimlens(2)/)
-               stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes3D)
+               
             end if
          else if (field%ndims == 4) then
             if (field%isTimeDependent) then
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_DOUBLE, dimids(1:5), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
                ! Set up chunking.
-               chunksizes4D = (/1, field%dimlens(1), field%dimlens(2), field%dimlens(3)/)
-               stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes4D)
+               
 
             else
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_DOUBLE, dimids(1:4), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
                ! Set up chunking.
-               chunksizes4D = (/1, field%dimlens(1), field%dimlens(2), field%dimlens(3)/)
-               stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes4D)
+               
 
             end if
          end if
@@ -263,32 +376,78 @@ contains
          if (field%ndims == 0) then
             if (field%isTimeDependent) then
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_INT, dimids(1:1), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
             else
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_INT, dimids(1:0), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
             end if
          else if (field%ndims == 1) then
             if (field%isTimeDependent) then
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_INT, dimids(1:2), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
             else
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_INT, dimids(1:1), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
             end if
          else if (field%ndims == 2) then
             if (field%isTimeDependent) then
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_INT, dimids(1:3), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
             else
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_INT, dimids(1:2), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
             end if
          else if (field%ndims == 3) then
             if (field%isTimeDependent) then
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_INT, dimids(1:4), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
                ! Set up chunking.
-               chunksizes3D = (/1, field%dimlens(1), field%dimlens(2)/)
-               stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes3D)
+               
             else
                stat = nf90_def_var(handle%ncid, trim(field%name), NF90_INT, dimids(1:3), varid)
+! Correct chunking
+chunksizes = 1
+chunksizes(1) = 1
+chunksizes(2:field%ndims+1) = field%dimlens(1:field%ndims)
+stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes(1:field%ndims+1))
+
                ! Set up chunking.
-               chunksizes3D = (/1, field%dimlens(1), field%dimlens(2)/)
-               stat = nf90_def_var_chunking(handle%ncid, varid, NF90_CHUNKED, chunksizes3D)
+               
             end if
          end if
 
