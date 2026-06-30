@@ -41,6 +41,9 @@ program convert_mpas
    character(len=20) :: verticalCoord = ''
    namelist /config_convert_mpas/ verticalCoord, nVertLevels, nOznLevels, nMonths, nSoilLevels, nIsobaricLev
 
+   !for time_label set
+   integer :: ipos_exp_end, ipos_date1_end, ipos_date2_start
+   
    call timer_start(total_timer)
 
    if (command_argument_count() < 1) then
@@ -183,13 +186,44 @@ program convert_mpas
          Time_Label(30:31) = filename(26:27)
       else if (trim(filename(1:5)) == 'MONAN') then 
          write (0, *) ' MPAS fields from file '''//data_filename(1:5)//''''
+         ! -----------------------------------------------------------------------------------------
+         ! Estrutura do nome do arquivo:
+         ! MONAN_DIAG_G_POS_<EXP>_<DATA_INICIAL>_<DATA_VALIDA>.<MM>.<SS>.x163842L55.nc
+         !
+         ! <EXP> tem tamanho variável (GFS=3, ERA5=4, etc.) e <MM>/<SS> também podem
+         ! variar conforme a rodada — então nada disso pode usar coluna fixa.
+         ! Localizamos tudo via separadores ('_' e '.') com INDEX.
+         !------------------------------------------------------------------------------------------
+
+         ! 1) Underscore logo após o nome do experimento
+         ipos_exp_end = 17 + INDEX(filename(18:), '_')
+         ! 2) Underscore que separa a 1a data da 2a data (data válida)
+         ipos_date1_end = ipos_exp_end + INDEX(filename(ipos_exp_end+1:), '_')
+         ! 3) A 2a data (YYYYMMDDHH) começa logo depois
+         ipos_date2_start = ipos_date1_end + 1
+
+         ! --- Sanidade ---
+         if (ipos_exp_end <= 17 .or. ipos_date1_end <= ipos_exp_end .or. &
+             len_trim(filename) < ipos_date2_start + 15) then
+            write(0,*) 'ERRO em convert_mpas: nao foi possivel localizar a data em ', trim(filename)
+            stop
+         end if
+
+         ! Validação extra: confirma que os separadores estão onde deveriam
+         if (filename(ipos_date2_start+10:ipos_date2_start+10) /= '.' .or. &
+             filename(ipos_date2_start+13:ipos_date2_start+13) /= '.') then
+            write(0,*) 'ERRO em convert_mpas: formato de data inesperado em ', trim(filename)
+            stop
+         end if
+
+         ! Preenchimento do Time_Label
          Time_Label = 'hours since 2021-01-01 00:00:00'
-         Time_Label(13:16) = filename(33:36)
-         Time_Label(18:19) = filename(37:38)
-         Time_Label(21:22) = filename(39:40)
-         Time_Label(24:25) = filename(41:42)
-         Time_Label(27:28) = filename(44:45)
-         Time_Label(30:31) = filename(47:48)
+         Time_Label(13:16) = filename(ipos_date2_start    : ipos_date2_start+3 )  ! YYYY
+         Time_Label(18:19) = filename(ipos_date2_start+4  : ipos_date2_start+5 )  ! MM
+         Time_Label(21:22) = filename(ipos_date2_start+6  : ipos_date2_start+7 )  ! DD
+         Time_Label(24:25) = filename(ipos_date2_start+8  : ipos_date2_start+9 )  ! HH
+         Time_Label(27:28) = filename(ipos_date2_start+11 : ipos_date2_start+12)  ! min
+         Time_Label(30:31) = filename(ipos_date2_start+14 : ipos_date2_start+15)  ! seg
       else
          Time_Label = 'hours since 2021-01-01 00:00:00'
          write (0, *) 'Error: Problems opening input file pk=>'//trim(data_filename)
