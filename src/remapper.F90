@@ -528,7 +528,7 @@ contains
 #else
             do iy = 1, size(nearestIndex, dim=2)
                do ix = 1, size(nearestIndex, dim=1)
-                  if (sum(nodeWeights(:, ix, iy)) == 0.0) then
+                  if (sum(nodeWeights(:, ix, iy)) == 0.0 .or. any(src_field%array1r(sourceNodes(:, ix, iy)) >= 9.9e35)) then
                      dst_field%array2r(ix, iy) = NF90_FILL_FLOAT
                   else
                      dst_field%array2r(ix, iy) = 0.0
@@ -559,7 +559,7 @@ contains
             if (iand(fld_class, MPAS_MASK) > 0) then
                do iy = 1, size(nearestIndex, dim=2)
                   do ix = 1, size(nearestIndex, dim=1)
-                     if (sum(nodeWeights(:, ix, iy)) == 0.0) then
+                     if (sum(nodeWeights(:, ix, iy)) == 0.0 .or. any(src_field%array2r(:, sourceNodes(:, ix, iy)) >= 9.9e35)) then
                         dst_field%array3r(ix, iy, :) = NF90_FILL_FLOAT
                      else
                         dst_field%array3r(ix, iy, :) = 0.0
@@ -574,7 +574,7 @@ contains
             else
                do iy = 1, size(nearestIndex, dim=2)
                   do ix = 1, size(nearestIndex, dim=1)
-                     if (sum(nodeWeights(:, ix, iy)) == 0.0) then
+                     if (sum(nodeWeights(:, ix, iy)) == 0.0 .or. any(src_field%array2r(sourceNodes(:, ix, iy), :) >= 9.9e35)) then
                         dst_field%array3r(ix, iy, :) = NF90_FILL_FLOAT
                      else
                         dst_field%array3r(ix, iy, :) = 0.0
@@ -607,7 +607,7 @@ contains
             if (iand(fld_class, MPAS_MASK) > 0) then
                do iy = 1, size(nearestIndex, dim=2)
                   do ix = 1, size(nearestIndex, dim=1)
-                     if (sum(nodeWeights(:, ix, iy)) == 0.0) then
+                     if (sum(nodeWeights(:, ix, iy)) == 0.0 .or. any(src_field%array3r(:, :, sourceNodes(:, ix, iy)) >= 9.9e35)) then
                         dst_field%array4r(ix, iy, :, :) = NF90_FILL_FLOAT
                      else
                         dst_field%array4r(ix, iy, :, :) = 0.0
@@ -622,7 +622,7 @@ contains
             else
                do iy = 1, size(nearestIndex, dim=2)
                   do ix = 1, size(nearestIndex, dim=1)
-                     if (sum(nodeWeights(:, ix, iy)) == 0.0) then
+                     if (sum(nodeWeights(:, ix, iy)) == 0.0 .or. any(src_field%array3r(sourceNodes(:, ix, iy), :, :) >= 9.9e35)) then
                         dst_field%array4r(ix, iy, :, :) = NF90_FILL_FLOAT
                      else
                         dst_field%array4r(ix, iy, :, :) = 0.0
@@ -656,7 +656,7 @@ contains
 #else
             do iy = 1, size(nearestIndex, dim=2)
                do ix = 1, size(nearestIndex, dim=1)
-                  if (sum(nodeWeights(:, ix, iy)) == 0.0) then
+                  if (sum(nodeWeights(:, ix, iy)) == 0.0 .or. any(src_field%array1d(sourceNodes(:, ix, iy)) >= 9.9d35)) then
                      dst_field%array2d(ix, iy) = NF90_FILL_DOUBLE
                   else
                      dst_field%array2d(ix, iy) = 0.0
@@ -687,7 +687,7 @@ contains
             if (iand(fld_class, MPAS_MASK) > 0) then
                do iy = 1, size(nearestIndex, dim=2)
                   do ix = 1, size(nearestIndex, dim=1)
-                     if (sum(nodeWeights(:, ix, iy)) == 0.0) then
+                     if (sum(nodeWeights(:, ix, iy)) == 0.0 .or. any(src_field%array2d(:, sourceNodes(:, ix, iy)) >= 9.9d35)) then
                         dst_field%array3d(ix, iy, :) = NF90_FILL_DOUBLE
                      else
                         dst_field%array3d(ix, iy, :) = 0.0
@@ -702,7 +702,7 @@ contains
             else
                do iy = 1, size(nearestIndex, dim=2)
                   do ix = 1, size(nearestIndex, dim=1)
-                     if (sum(nodeWeights(:, ix, iy)) == 0.0) then
+                     if (sum(nodeWeights(:, ix, iy)) == 0.0 .or. any(src_field%array2d(sourceNodes(:, ix, iy), :) >= 9.9d35)) then
                         dst_field%array3d(ix, iy, :) = NF90_FILL_DOUBLE
                      else
                         dst_field%array3d(ix, iy, :) = 0.0
@@ -735,7 +735,7 @@ contains
             if (iand(fld_class, MPAS_MASK) > 0) then
                do iy = 1, size(nearestIndex, dim=2)
                   do ix = 1, size(nearestIndex, dim=1)
-                     if (sum(nodeWeights(:, ix, iy)) == 0.0) then
+                     if (sum(nodeWeights(:, ix, iy)) == 0.0 .or. any(src_field%array3d(:, :, sourceNodes(:, ix, iy)) >= 9.9d35)) then
                         dst_field%array4d(ix, iy, :, :) = NF90_FILL_DOUBLE
                      else
                         dst_field%array4d(ix, iy, :, :) = 0.0
@@ -750,7 +750,7 @@ contains
             else
                do iy = 1, size(nearestIndex, dim=2)
                   do ix = 1, size(nearestIndex, dim=1)
-                     if (sum(nodeWeights(:, ix, iy)) == 0.0) then
+                     if (sum(nodeWeights(:, ix, iy)) == 0.0 .or. any(src_field%array3d(sourceNodes(:, ix, iy), :, :) >= 9.9d35)) then
                         dst_field%array4d(ix, iy, :, :) = NF90_FILL_DOUBLE
                      else
                         dst_field%array4d(ix, iy, :, :) = 0.0
